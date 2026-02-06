@@ -2,68 +2,114 @@
 
 import { SubStage } from '@/types';
 import { cn } from '@/lib/utils';
+import { IoCheckmarkCircle, IoArrowForwardCircle, IoEllipseOutline, IoTrashOutline } from 'react-icons/io5';
+import { useApp } from '@/context/AppContext';
 
 interface SubStageCardProps {
   subStage: SubStage;
   isSelected: boolean;
   onClick: () => void;
+  isDragging?: boolean;
+  isDragOver?: boolean;
+  onDragStart?: (e: React.DragEvent) => void;
+  onDragEnd?: () => void;
+  onTouchStart?: (e: React.TouchEvent) => void;
 }
 
 const statusConfig = {
   completed: {
-    icon: '✓',
-    bgColor: 'bg-white',
-    borderColor: 'border-emerald-200',
-    textColor: 'text-gray-700',
-    iconColor: 'text-emerald-500',
-    hoverBg: 'hover:bg-emerald-50/50',
+    icon: IoCheckmarkCircle,
+    iconColor: 'text-green-500',
   },
   in_progress: {
-    icon: '●',
-    bgColor: 'bg-white',
-    borderColor: 'border-blue-200',
-    textColor: 'text-gray-700',
+    icon: IoArrowForwardCircle,
     iconColor: 'text-blue-500',
-    hoverBg: 'hover:bg-blue-50/50',
   },
   pending: {
-    icon: '○',
-    bgColor: 'bg-white',
-    borderColor: 'border-gray-100',
-    textColor: 'text-gray-400',
+    icon: IoEllipseOutline,
     iconColor: 'text-gray-300',
-    hoverBg: 'hover:bg-gray-50',
   },
 };
 
-export default function SubStageCard({ subStage, isSelected, onClick }: SubStageCardProps) {
+export default function SubStageCard({
+  subStage,
+  isSelected,
+  onClick,
+  isDragging,
+  isDragOver,
+  onDragStart,
+  onDragEnd,
+  onTouchStart,
+}: SubStageCardProps) {
+  const { deleteSubStage, selectedStageId } = useApp();
   const config = statusConfig[subStage.status];
+  const IconComponent = config.icon;
   const completedCount = subStage.checklist.filter(item => item.completed).length;
   const totalCount = subStage.checklist.length;
 
+  const handleDelete = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!selectedStageId) return;
+    if (confirm(`'${subStage.name}' 세부 단계를 삭제하시겠습니까?`)) {
+      deleteSubStage(selectedStageId, subStage.id);
+    }
+  };
+
   return (
-    <button
-      onClick={onClick}
+    <div
       className={cn(
-        'flex flex-col items-center justify-center gap-1.5',
-        'min-w-[100px] h-[80px] px-4 py-3',
-        'border rounded-lg',
-        'transition-all duration-200',
-        config.bgColor,
-        config.borderColor,
-        config.hoverBg,
-        isSelected ? 'border-gray-800 bg-gray-50' : 'hover:border-gray-300'
+        'group relative transition-all duration-200 cursor-grab active:cursor-grabbing',
+        isDragging && 'opacity-40 scale-95',
+        isDragOver && 'scale-105'
       )}
+      draggable
+      onDragStart={onDragStart}
+      onDragEnd={onDragEnd}
+      onTouchStart={onTouchStart}
     >
-      <span className={cn('text-base', config.iconColor)}>
-        {config.icon}
-      </span>
-      <span className={cn('text-xs font-medium text-center leading-tight', config.textColor)}>
-        {subStage.name}
-      </span>
-      <span className="text-[10px] text-gray-400 font-light">
-        {completedCount}/{totalCount}
-      </span>
-    </button>
+      {isDragOver && (
+        <div className="absolute -left-2 top-1/2 -translate-y-1/2 w-1 h-12 bg-blue-500 rounded-full z-10" />
+      )}
+      <button
+        onClick={onClick}
+        className={cn(
+          'flex flex-col items-center justify-center w-24 h-20 md:w-32 md:h-[100px] rounded-2xl border-2 transition-all duration-300',
+          isSelected
+            ? 'bg-blue-600 border-blue-600 shadow-lg shadow-blue-200 -translate-y-1'
+            : 'bg-white border-gray-100 hover:border-gray-200',
+          subStage.status === 'completed' && !isSelected && 'bg-green-50/30 border-green-100'
+        )}
+      >
+        <div className={cn(
+          'mb-1 md:mb-2 p-1 md:p-1.5 rounded-lg transition-colors',
+          isSelected ? 'bg-white/20' : 'bg-gray-50'
+        )}>
+          <IconComponent className={cn('text-base md:text-lg', isSelected ? 'text-white' : config.iconColor)} />
+        </div>
+        <span className={cn(
+          'text-[11px] md:text-[13px] font-bold text-center px-1.5 md:px-2 line-clamp-1',
+          isSelected ? 'text-white' : 'text-gray-900'
+        )}>
+          {subStage.name}
+        </span>
+        <span className={cn(
+          'text-[9px] md:text-[10px] mt-0.5 md:mt-1 font-bold',
+          isSelected ? 'text-blue-100' : 'text-gray-400'
+        )}>
+          {completedCount}/{totalCount}
+        </span>
+      </button>
+
+      {!isSelected && (
+        <button
+          onClick={handleDelete}
+          className="absolute -top-1 -right-1 p-1.5 bg-white border border-gray-100 rounded-full
+                     text-gray-300 hover:text-red-500 shadow-sm opacity-0 group-hover:opacity-100
+                     transition-all duration-200"
+        >
+          <IoTrashOutline className="text-xs" />
+        </button>
+      )}
+    </div>
   );
 }

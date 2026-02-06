@@ -155,28 +155,31 @@ export const defaultStages: Stage[] = [
   },
   {
     id: 'quarterly-planning',
-    name: '분기기획',
+    name: '분기기획 (핵심)',
     order: 4,
     status: 'pending',
     subStages: [
-      { id: 'sales-planning', name: '영업기획', order: 1, status: 'pending', checklist: [
-        { id: '1', text: '영업 목표 설정', completed: false },
-        { id: '2', text: '타겟 리스트 작성', completed: false },
+      { id: 'product-spec', name: '제품/서비스 기획', order: 1, status: 'pending', checklist: [
+        { id: 'p1', text: '이번 분기 핵심 기능(Feature) 정의', completed: false },
+        { id: 'p2', text: '사용자 경험(UX) 개선 포인트 3가지', completed: false },
+        { id: 'p3', text: '제품 가격 정책(Pricing) 재검토', completed: false },
+        { id: 'p4', text: '개발/제작 우선순위 확정', completed: false },
       ], memo: '' },
-      { id: 'channel-planning', name: '채널기획', order: 2, status: 'pending', checklist: [
-        { id: '1', text: '마케팅 채널 선정', completed: false },
-        { id: '2', text: '광고 예산 배분', completed: false },
+      { id: 'sns-marketing', name: 'SNS 채널별 기획', order: 2, status: 'pending', checklist: [
+        { id: 'm1', text: '인스타그램: 릴스/카드뉴스 컨셉 확정', completed: false },
+        { id: 'm2', text: '블로그/유튜브: 검색 키워드 및 정보성 컨텐츠 기획', completed: false },
+        { id: 'm3', text: '뉴스레터/커뮤니티: 충성 고객 확보 전략', completed: false },
+        { id: 'm4', text: '채널별 주간 업로드 스케줄링', completed: false },
       ], memo: '' },
-      { id: 'service-planning', name: '서비스기획', order: 3, status: 'pending', checklist: [
-        { id: '1', text: '서비스 개선점 도출', completed: false },
+      { id: 'sales-strategy', name: '영업/판매 기획', order: 3, status: 'pending', checklist: [
+        { id: 's1', text: '분기 매출 목표치(KPI) 설정', completed: false },
+        { id: 's2', text: '프로모션/이벤트 일정 확정', completed: false },
+        { id: 's3', text: '신규 리드(Lead) 확보 채널 확장', completed: false },
       ], memo: '' },
-      { id: 'operation-planning', name: '운영기획', order: 4, status: 'pending', checklist: [
-        { id: '1', text: '인력 계획', completed: false },
-        { id: '2', text: '비용 구조 검토', completed: false },
-      ], memo: '' },
-      { id: 'finance-planning', name: '재무기획', order: 5, status: 'pending', checklist: [
-        { id: '1', text: '매출/비용 예측', completed: false },
-        { id: '2', text: '현금흐름 관리', completed: false },
+      { id: 'finance-plan', name: '재무/예산 기획', order: 4, status: 'pending', checklist: [
+        { id: 'f1', text: '마케팅 광고 예산 배분', completed: false },
+        { id: 'f2', text: '운영 비용(SaaS, 인건비 등) 최적화', completed: false },
+        { id: 'f3', text: '분기 예상 손익분기점 계산', completed: false },
       ], memo: '' },
     ],
   },

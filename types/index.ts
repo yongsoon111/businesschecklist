@@ -31,6 +31,11 @@ export interface Project {
   createdAt: string;
   updatedAt: string;
   stages: Stage[];
+  principles?: {
+    concept: string;    // 핵심 컨셉 (한 문장)
+    branding: string[]; // 브랜딩 키워드 (3~5개)
+    target: string;     // 타겟 고객 페르소나
+  };
 }
 
 // 앱 상태
